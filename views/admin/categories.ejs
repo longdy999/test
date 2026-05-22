@@ -1,0 +1,60 @@
+<%- include('../partials/header') %>
+<%- include('../partials/admin-nav') %>
+<div class="admin-container">
+  <h1>Categories</h1>
+
+  <% if (locals.success) { %>
+    <div class="alert alert-success"><%= success %></div>
+  <% } %>
+  <% if (locals.error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <div class="two-col">
+    <div>
+      <h2>Add New Category</h2>
+      <form method="POST" action="/admin/categories/create">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="description">Description (optional)</label>
+          <textarea id="description" name="description" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Category</button>
+      </form>
+    </div>
+
+    <div>
+      <h2>Existing Categories</h2>
+      <% if (categories.length === 0) { %>
+        <p class="empty-state">No categories yet.</p>
+      <% } else { %>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Posts</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% categories.forEach(cat => { %>
+              <tr>
+                <td><%= cat.name %></td>
+                <td><%= cat.post_count %></td>
+                <td>
+                  <form method="POST" action="/admin/categories/delete/<%= cat.id %>" style="display:inline" onsubmit="return confirm('Delete this category?')">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

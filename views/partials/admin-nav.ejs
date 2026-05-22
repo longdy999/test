@@ -1,0 +1,15 @@
+<nav class="admin-nav">
+  <div class="nav-brand">
+    <a href="/admin">MyCMS Admin</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="/admin" class="<%= title === 'Dashboard' ? 'active' : '' %>">Dashboard</a></li>
+    <li><a href="/admin/posts" class="<%= title === 'All Posts' ? 'active' : '' %>">Posts</a></li>
+    <li><a href="/admin/categories" class="<%= title === 'Categories' ? 'active' : '' %>">Categories</a></li>
+    <li><a href="/" target="_blank">View Site</a></li>
+  </ul>
+  <div class="nav-user">
+    <span>Hello, <%= user.username %></span>
+    <a href="/admin/logout" class="btn btn-sm btn-outline">Logout</a>
+  </div>
+</nav>

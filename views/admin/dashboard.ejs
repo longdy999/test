@@ -1,0 +1,60 @@
+<%- include('../partials/header') %>
+<%- include('../partials/admin-nav') %>
+<div class="admin-container">
+  <h1>Dashboard</h1>
+  
+  <% if (locals.success) { %>
+    <div class="alert alert-success"><%= success %></div>
+  <% } %>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3><%= postCount %></h3>
+      <p>Total Posts</p>
+    </div>
+    <div class="stat-card">
+      <h3><%= publishedCount %></h3>
+      <p>Published</p>
+    </div>
+    <div class="stat-card">
+      <h3><%= draftCount %></h3>
+      <p>Drafts</p>
+    </div>
+    <div class="stat-card">
+      <h3><%= categoryCount %></h3>
+      <p>Categories</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h2>Recent Posts</h2>
+      <a href="/admin/posts/create" class="btn btn-primary">+ New Post</a>
+    </div>
+    <% if (recentPosts.length === 0) { %>
+      <p class="empty-state">No posts yet. <a href="/admin/posts/create">Create your first post!</a></p>
+    <% } else { %>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recentPosts.forEach(post => { %>
+            <tr>
+              <td><a href="/admin/posts/edit/<%= post.id %>"><%= post.title %></a></td>
+              <td><%= post.category_name || 'Uncategorized' %></td>
+              <td><span class="badge badge-<%= post.status %>"><%= post.status %></span></td>
+              <td><%= new Date(post.created_at).toLocaleDateString() %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+</div>
+<%- include('../partials/footer') %>

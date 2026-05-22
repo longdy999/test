@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<nav class="public-nav">
+  <div class="nav-brand"><i class="fas fa-crown"></i> <a href="/">Grand Royal</a></div>
+  <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/rooms">Rooms</a></li><li><a href="/casino" class="active">Casino</a></li><li><a href="/dining">Dining</a></li><li><a href="/events">Events</a></li><li><a href="/services">Services</a></li><li><a href="/loyalty">Rewards</a></li></ul>
+</nav>
+<section class="page-hero page-hero-dark"><div class="container"><h1><i class="fas fa-dice"></i> The Casino</h1><p>Feel the thrill. Over 200 games across 40,000 sq ft of gaming paradise.</p></div></section>
+<section class="section">
+  <div class="container">
+    <% const gameTypes = {table:'Table Games',slot:'Slot Machines',poker:'Poker',sports_betting:'Sportsbook',other:'Other'}; %>
+    <% Object.entries(gameTypes).forEach(([type, label]) => { const typeGames = games.filter(g=>g.type===type); if(typeGames.length) { %>
+      <h2 class="section-title"><%= label %></h2>
+      <div class="game-grid">
+        <% typeGames.forEach(g => { %>
+        <div class="game-card">
+          <div class="game-icon"><i class="fas fa-<%= type==='table'?'table':type==='slot'?'coins':type==='poker'?'crown':'tv' %>"></i></div>
+          <h3><%= g.name %></h3>
+          <p><%= g.description %></p>
+          <% if (g.min_bet) { %><p class="game-limits">Min: $<%= g.min_bet %><% if(g.max_bet) { %> | Max: $<%= g.max_bet.toLocaleString() %><% } %></p><% } %>
+          <p class="game-location"><i class="fas fa-map-marker-alt"></i> <%= g.location %></p>
+        </div>
+        <% }) %>
+      </div>
+    <% } }) %>
+  </div>
+</section>
+<%- include('../partials/footer') %>

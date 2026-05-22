@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+<nav class="public-nav">
+  <div class="nav-brand"><i class="fas fa-crown"></i> <a href="/">Grand Royal</a></div>
+  <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/rooms">Rooms</a></li><li><a href="/casino">Casino</a></li><li><a href="/dining" class="active">Dining</a></li><li><a href="/events">Events</a></li><li><a href="/services">Services</a></li><li><a href="/loyalty">Rewards</a></li></ul>
+</nav>
+<section class="page-hero"><div class="container"><h1><%= restaurant.name %></h1><p><%= restaurant.cuisine %> Cuisine | <%= restaurant.price_range %> | <%= restaurant.dress_code.replace('_',' ') %></p></div></section>
+<section class="section">
+  <div class="container">
+    <div class="restaurant-info-bar">
+      <span><i class="fas fa-clock"></i> <%= restaurant.opening_time %> - <%= restaurant.closing_time %></span>
+      <span><i class="fas fa-phone"></i> <%= restaurant.phone %></span>
+      <span><i class="fas fa-map-marker-alt"></i> <%= restaurant.location %></span>
+    </div>
+    <% if (menu.length === 0) { %><p class="empty-state">Menu coming soon</p><% } else { %>
+    <% const categories = ['appetizer','main','dessert','beverage','special']; %>
+    <% categories.forEach(cat => { const items = menu.filter(i => i.category === cat); if(items.length) { %>
+      <h2 class="menu-section-title"><%= cat === 'main' ? 'Main Courses' : cat.charAt(0).toUpperCase() + cat.slice(1) + 's' %></h2>
+      <div class="menu-grid">
+        <% items.forEach(item => { %>
+        <div class="menu-item-card">
+          <div class="menu-item-info"><h3><%= item.name %><% if(item.is_featured) { %> <i class="fas fa-star text-gold"></i><% } %></h3><p><%= item.description || '' %></p><% if(item.dietary_info) { %><span class="dietary-tag"><%= item.dietary_info %></span><% } %></div>
+          <div class="menu-item-price">$<%= item.price %></div>
+        </div>
+        <% }) %>
+      </div>
+    <% } }) %>
+    <% } %>
+    <div class="text-center" style="margin-top:40px"><a href="/dining" class="btn btn-outline">&larr; Back to All Restaurants</a></div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

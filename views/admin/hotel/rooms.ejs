@@ -1,0 +1,57 @@
+<%- include('../../partials/header') %>
+<%- include('../../partials/admin-nav') %>
+<div class="admin-container">
+  <div class="page-title">
+    <h1><i class="fas fa-door-open"></i> Room Management</h1>
+    <p>Manage hotel rooms, availability, and status</p>
+  </div>
+  <% if (locals.success) { %><div class="alert alert-success"><%= success %></div><% } %>
+
+  <div class="filters-bar">
+    <form method="GET" class="filter-form">
+      <select name="status"><option value="">All Status</option>
+        <option value="available" <%= filters.status==='available'?'selected':'' %>>Available</option>
+        <option value="occupied" <%= filters.status==='occupied'?'selected':'' %>>Occupied</option>
+        <option value="reserved" <%= filters.status==='reserved'?'selected':'' %>>Reserved</option>
+        <option value="maintenance" <%= filters.status==='maintenance'?'selected':'' %>>Maintenance</option>
+        <option value="cleaning" <%= filters.status==='cleaning'?'selected':'' %>>Cleaning</option>
+      </select>
+      <select name="type"><option value="">All Types</option>
+        <% roomTypes.forEach(rt => { %><option value="<%= rt.id %>" <%= filters.type==rt.id?'selected':'' %>><%= rt.name %></option><% }) %>
+      </select>
+      <select name="floor"><option value="">All Floors</option>
+        <% for(let f=1;f<=10;f++) { %><option value="<%= f %>" <%= filters.floor==f?'selected':'' %>>Floor <%= f %></option><% } %>
+      </select>
+      <button type="submit" class="btn btn-gold btn-sm">Filter</button>
+      <a href="/admin/hotel/rooms" class="btn btn-sm btn-outline">Reset</a>
+    </form>
+  </div>
+
+  <div class="room-grid">
+    <% rooms.forEach(room => { %>
+    <div class="room-card room-<%= room.status %>">
+      <div class="room-header">
+        <span class="room-number"><%= room.room_number %></span>
+        <span class="badge badge-<%= room.status %>"><%= room.status %></span>
+      </div>
+      <div class="room-body">
+        <p class="room-type"><%= room.type_name %></p>
+        <p class="room-detail"><i class="fas fa-layer-group"></i> Floor <%= room.floor %></p>
+        <p class="room-detail"><i class="fas fa-eye"></i> <%= room.has_view %> view</p>
+        <p class="room-price">$<%= room.base_price %>/night</p>
+      </div>
+      <form method="POST" action="/admin/hotel/rooms/<%= room.id %>/status" class="room-actions">
+        <select name="status" class="input-sm">
+          <option value="available" <%= room.status==='available'?'selected':'' %>>Available</option>
+          <option value="occupied" <%= room.status==='occupied'?'selected':'' %>>Occupied</option>
+          <option value="reserved" <%= room.status==='reserved'?'selected':'' %>>Reserved</option>
+          <option value="maintenance" <%= room.status==='maintenance'?'selected':'' %>>Maintenance</option>
+          <option value="cleaning" <%= room.status==='cleaning'?'selected':'' %>>Cleaning</option>
+        </select>
+        <button type="submit" class="btn btn-sm btn-gold">Update</button>
+      </form>
+    </div>
+    <% }) %>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+<nav class="public-nav">
+  <div class="nav-brand"><i class="fas fa-crown"></i> <a href="/">Grand Royal</a></div>
+  <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/rooms">Rooms</a></li><li><a href="/casino">Casino</a></li><li><a href="/dining" class="active">Dining</a></li><li><a href="/events">Events</a></li><li><a href="/services">Services</a></li><li><a href="/loyalty">Rewards</a></li></ul>
+</nav>
+<section class="page-hero"><div class="container"><h1>Fine Dining</h1><p>Five exceptional restaurants offering cuisines from around the world</p></div></section>
+<section class="section">
+  <div class="container">
+    <div class="dining-grid">
+      <% restaurants.forEach(r => { %>
+      <div class="dining-card">
+        <div class="dining-card-header">
+          <h2><%= r.name %></h2>
+          <span class="price-range-lg"><%= r.price_range %></span>
+        </div>
+        <p class="cuisine-label"><%= r.cuisine %> Cuisine</p>
+        <p><%= r.description %></p>
+        <div class="dining-details">
+          <p><i class="fas fa-clock"></i> <%= r.opening_time %> - <%= r.closing_time %></p>
+          <p><i class="fas fa-tshirt"></i> Dress Code: <%= r.dress_code.replace('_',' ') %></p>
+          <p><i class="fas fa-chair"></i> Seats: <%= r.capacity %></p>
+          <p><i class="fas fa-phone"></i> <%= r.phone %></p>
+        </div>
+        <a href="/dining/<%= r.slug %>" class="btn btn-gold btn-block">View Menu & Reserve</a>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

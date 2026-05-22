@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+<nav class="public-nav">
+  <div class="nav-brand"><i class="fas fa-crown"></i> <a href="/">Grand Royal</a></div>
+  <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/rooms">Rooms</a></li><li><a href="/casino">Casino</a></li><li><a href="/dining">Dining</a></li><li><a href="/events">Events</a></li><li><a href="/services">Services</a></li><li><a href="/loyalty" class="active">Rewards</a></li></ul>
+</nav>
+<section class="page-hero page-hero-gold"><div class="container"><h1><i class="fas fa-gem"></i> Royal Rewards</h1><p>Earn points on every stay, meal, and game. Unlock incredible perks.</p></div></section>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">How It Works</h2>
+    <div class="how-it-works">
+      <div class="step"><div class="step-num">1</div><h4>Earn Points</h4><p>Get points for hotel stays, casino play, dining, and events</p></div>
+      <div class="step"><div class="step-num">2</div><h4>Level Up</h4><p>Reach higher tiers for better multipliers and exclusive perks</p></div>
+      <div class="step"><div class="step-num">3</div><h4>Redeem</h4><p>Use points for free rooms, meals, shows, and more</p></div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:60px">Tier Levels</h2>
+    <div class="tier-showcase">
+      <% tiers.forEach(t => { %>
+      <div class="tier-showcase-card" style="border-color: <%= t.color %>">
+        <div class="tier-badge" style="background: <%= t.color %>"><i class="fas fa-gem"></i></div>
+        <h3><%= t.name %></h3>
+        <p class="tier-requirement"><%= t.min_points.toLocaleString() %>+ points</p>
+        <p class="tier-mult"><%= t.multiplier %>x Point Multiplier</p>
+        <p class="tier-perks"><%= t.benefits %></p>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

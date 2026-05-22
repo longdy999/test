@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+<nav class="public-nav">
+  <div class="nav-brand"><i class="fas fa-crown"></i> <a href="/">Grand Royal</a></div>
+  <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/rooms" class="active">Rooms</a></li><li><a href="/casino">Casino</a></li><li><a href="/dining">Dining</a></li><li><a href="/events">Events</a></li><li><a href="/services">Services</a></li><li><a href="/loyalty">Rewards</a></li></ul>
+</nav>
+<section class="page-hero"><div class="container"><h1>Rooms & Suites</h1><p>Unwind in luxury. Every room is designed for comfort and elegance.</p></div></section>
+<section class="section">
+  <div class="container">
+    <% roomTypes.forEach(rt => { %>
+    <div class="room-detail-card">
+      <div class="room-detail-icon"><i class="fas fa-bed"></i></div>
+      <div class="room-detail-info">
+        <h2><%= rt.name %></h2>
+        <p><%= rt.description %></p>
+        <div class="room-specs">
+          <span><i class="fas fa-ruler-combined"></i> <%= rt.size_sqft %> sq ft</span>
+          <span><i class="fas fa-users"></i> Up to <%= rt.max_occupancy %> guests</span>
+          <span><i class="fas fa-wifi"></i> <%= rt.amenities %></span>
+        </div>
+      </div>
+      <div class="room-detail-price">
+        <span class="price">$<%= rt.base_price %></span>
+        <span class="per-night">per night</span>
+        <a href="/admin" class="btn btn-gold">Book Now</a>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</section>
+<%- include('../partials/footer') %>

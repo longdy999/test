@@ -1,44 +1,104 @@
 <%- include('../partials/header') %>
 <nav class="public-nav">
-  <div class="nav-brand"><a href="/">MyCMS</a></div>
+  <div class="nav-brand"><i class="fas fa-crown"></i> <a href="/">Grand Royal</a></div>
   <ul class="nav-links">
     <li><a href="/">Home</a></li>
-    <% categories.forEach(cat => { %>
-      <li><a href="/category/<%= cat.slug %>"><%= cat.name %></a></li>
-    <% }) %>
-    <li><a href="/admin">Admin</a></li>
+    <li><a href="/rooms">Rooms</a></li>
+    <li><a href="/casino">Casino</a></li>
+    <li><a href="/dining">Dining</a></li>
+    <li><a href="/events">Events</a></li>
+    <li><a href="/services">Services</a></li>
+    <li><a href="/loyalty">Rewards</a></li>
+    <li><a href="/admin" class="btn btn-sm btn-gold">Staff Login</a></li>
   </ul>
 </nav>
 
-<div class="container">
-  <header class="page-header">
-    <h1>Welcome to MyCMS</h1>
-    <p>A simple content management system</p>
-  </header>
-
-  <div class="posts-grid">
-    <% if (posts.length === 0) { %>
-      <p class="empty-state">No published posts yet. Check back soon!</p>
-    <% } else { %>
-      <% posts.forEach(post => { %>
-        <article class="post-card">
-          <% if (post.featured_image) { %>
-            <img src="<%= post.featured_image %>" alt="<%= post.title %>" class="post-image">
-          <% } %>
-          <div class="post-card-body">
-            <% if (post.category_name) { %>
-              <span class="post-category"><%= post.category_name %></span>
-            <% } %>
-            <h2><a href="/post/<%= post.slug %>"><%= post.title %></a></h2>
-            <p class="post-excerpt"><%= post.excerpt || post.content.substring(0, 150) + '...' %></p>
-            <div class="post-meta">
-              <span>By <%= post.author %></span>
-              <span><%= new Date(post.created_at).toLocaleDateString() %></span>
-            </div>
-          </div>
-        </article>
-      <% }) %>
-    <% } %>
+<section class="hero">
+  <div class="hero-content">
+    <h1>Grand Royal Casino & Hotel</h1>
+    <p>Where luxury meets fortune. Experience world-class gaming, dining, and entertainment.</p>
+    <div class="hero-actions">
+      <a href="/rooms" class="btn btn-gold btn-lg">Book a Room</a>
+      <a href="/casino" class="btn btn-outline-light btn-lg">Explore Casino</a>
+    </div>
   </div>
-</div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Luxurious Accommodations</h2>
+    <p class="section-subtitle">From elegant standard rooms to breathtaking penthouses</p>
+    <div class="room-type-grid">
+      <% roomTypes.slice(0,4).forEach(rt => { %>
+      <div class="room-type-card">
+        <div class="room-type-icon"><i class="fas fa-bed"></i></div>
+        <h3><%= rt.name %></h3>
+        <p><%= rt.description %></p>
+        <p class="room-type-price">From $<%= rt.base_price %>/night</p>
+        <p class="room-type-detail"><%= rt.size_sqft %> sq ft | Up to <%= rt.max_occupancy %> guests</p>
+      </div>
+      <% }) %>
+    </div>
+    <div class="text-center"><a href="/rooms" class="btn btn-gold">View All Rooms</a></div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <h2 class="section-title">World-Class Casino</h2>
+    <p class="section-subtitle">Over 200 slot machines and 50+ table games</p>
+    <div class="casino-features">
+      <div class="feature"><i class="fas fa-dice"></i><h4>Table Games</h4><p>Blackjack, Roulette, Baccarat, Craps & more</p></div>
+      <div class="feature"><i class="fas fa-coins"></i><h4>Slot Machines</h4><p>Classic, Video, and Progressive Jackpots</p></div>
+      <div class="feature"><i class="fas fa-trophy"></i><h4>Poker Room</h4><p>Texas Hold'em tournaments daily</p></div>
+      <div class="feature"><i class="fas fa-tv"></i><h4>Sportsbook</h4><p>Live sports betting with premium viewing</p></div>
+    </div>
+  </div>
+</section>
+
+<% if (featuredEvents.length > 0) { %>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Upcoming Events</h2>
+    <div class="events-grid">
+      <% featuredEvents.forEach(e => { %>
+      <div class="event-card">
+        <div class="event-date"><span class="month"><%= new Date(e.event_date).toLocaleDateString('en',{month:'short'}) %></span><span class="day"><%= new Date(e.event_date).getDate() %></span></div>
+        <div class="event-info">
+          <h3><%= e.title %></h3>
+          <p><i class="fas fa-clock"></i> <%= e.start_time %> | <i class="fas fa-map-marker-alt"></i> <%= e.venue_name || 'TBD' %></p>
+          <p class="event-price">From $<%= e.ticket_price %></p>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <div class="text-center"><a href="/events" class="btn btn-gold">All Events</a></div>
+  </div>
+</section>
+<% } %>
+
+<section class="section section-dark">
+  <div class="container">
+    <h2 class="section-title">Fine Dining</h2>
+    <p class="section-subtitle">Five award-winning restaurants to delight every palate</p>
+    <div class="restaurant-preview-grid">
+      <% restaurants.forEach(r => { %>
+      <div class="restaurant-preview">
+        <h3><%= r.name %></h3>
+        <p class="cuisine-tag"><%= r.cuisine %> | <%= r.price_range %></p>
+        <p><%= r.description %></p>
+        <a href="/dining/<%= r.slug %>" class="btn btn-sm btn-outline">View Menu</a>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section">
+  <div class="container text-center">
+    <h2>Join Our Rewards Program</h2>
+    <p>Earn points on every stay, meal, and wager. Unlock exclusive perks and VIP experiences.</p>
+    <a href="/loyalty" class="btn btn-gold btn-lg">Learn More</a>
+  </div>
+</section>
 <%- include('../partials/footer') %>

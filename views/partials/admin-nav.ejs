@@ -1,15 +1,34 @@
 <nav class="admin-nav">
   <div class="nav-brand">
-    <a href="/admin">MyCMS Admin</a>
+    <i class="fas fa-crown"></i>
+    <a href="/admin">Grand Royal</a>
   </div>
   <ul class="nav-links">
-    <li><a href="/admin" class="<%= title === 'Dashboard' ? 'active' : '' %>">Dashboard</a></li>
-    <li><a href="/admin/posts" class="<%= title === 'All Posts' ? 'active' : '' %>">Posts</a></li>
-    <li><a href="/admin/categories" class="<%= title === 'Categories' ? 'active' : '' %>">Categories</a></li>
-    <li><a href="/" target="_blank">View Site</a></li>
+    <li><a href="/admin" class="<%= title === 'Dashboard' ? 'active' : '' %>"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+    <li class="nav-dropdown">
+      <a href="#" class="<%= title.includes('Room') || title.includes('Guest') || title.includes('Booking') ? 'active' : '' %>"><i class="fas fa-hotel"></i> Hotel <i class="fas fa-caret-down"></i></a>
+      <ul class="dropdown-menu">
+        <li><a href="/admin/hotel/rooms">Rooms</a></li>
+        <li><a href="/admin/hotel/guests">Guests</a></li>
+        <li><a href="/admin/hotel/bookings">Bookings</a></li>
+      </ul>
+    </li>
+    <li class="nav-dropdown">
+      <a href="#" class="<%= title.includes('Casino') || title.includes('Table') || title.includes('Slot') || title.includes('Player') ? 'active' : '' %>"><i class="fas fa-dice"></i> Casino <i class="fas fa-caret-down"></i></a>
+      <ul class="dropdown-menu">
+        <li><a href="/admin/casino">Overview</a></li>
+        <li><a href="/admin/casino/tables">Tables</a></li>
+        <li><a href="/admin/casino/slots">Slots</a></li>
+        <li><a href="/admin/casino/players">Players</a></li>
+      </ul>
+    </li>
+    <li><a href="/admin/loyalty" class="<%= title.includes('Loyalty') ? 'active' : '' %>"><i class="fas fa-gem"></i> Loyalty</a></li>
+    <li><a href="/admin/events" class="<%= title.includes('Event') ? 'active' : '' %>"><i class="fas fa-calendar-star"></i> Events</a></li>
+    <li><a href="/admin/restaurants" class="<%= title.includes('Restaurant') || title.includes('Dining') || title.includes('Reservation') || title.includes('Menu') ? 'active' : '' %>"><i class="fas fa-utensils"></i> Dining</a></li>
+    <li><a href="/" target="_blank"><i class="fas fa-globe"></i> Website</a></li>
   </ul>
   <div class="nav-user">
-    <span>Hello, <%= user.username %></span>
-    <a href="/admin/logout" class="btn btn-sm btn-outline">Logout</a>
+    <span><i class="fas fa-user-circle"></i> <%= user.first_name %> (<%= user.role %>)</span>
+    <a href="/admin/logout" class="btn btn-sm btn-outline"><i class="fas fa-sign-out-alt"></i> Logout</a>
   </div>
 </nav>

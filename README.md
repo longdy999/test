@@ -1,87 +1,115 @@
-# Basic CMS System
+# Grand Royal Casino & Hotel CMS
 
-A simple Content Management System built with **Node.js**, **Express**, **EJS**, and **SQLite**.
+A comprehensive management system for a luxury hotel and casino property. Built with Node.js, Express, EJS, and SQLite.
 
 ## Features
 
-- User authentication (login/register/logout)
-- Admin dashboard with statistics
-- Create, edit, and delete posts
-- Rich content with featured images
-- Categories management
-- Public-facing blog with responsive design
-- Draft/Published post status
-- Image upload support
+### Hotel Management
+- Room inventory with real-time status (available, occupied, maintenance, cleaning)
+- Guest registration with VIP level tracking
+- Booking management with check-in/check-out workflow
+- Room type management (Standard to Presidential Suite)
+
+### Casino Floor
+- Table games management (Blackjack, Roulette, Baccarat, Craps, Poker)
+- Slot machine tracking (20+ machines with payout percentages)
+- Player session recording with buy-in/cash-out tracking
+- Top player analytics and revenue reporting
+
+### Loyalty & Rewards Program
+- 5-tier system: Standard, Silver, Gold, Platinum, Diamond
+- Point multipliers per tier level
+- Automatic point awards for hotel stays, casino play, and dining
+- Promotions engine with codes and usage limits
+
+### Events & Entertainment
+- Event scheduling with venue management
+- Ticket types (Standard, VIP, Backstage)
+- Ticket sales tracking and capacity management
+- Featured events for homepage promotion
+
+### Restaurant & Dining
+- 5 restaurants with different cuisines and price ranges
+- Full menu management (add/remove/toggle items)
+- Reservation system with status workflow
+- Loyalty points for dining visits
+
+### Admin Dashboard
+- Real-time property overview (occupancy, revenue, sessions)
+- Role-based access (admin, manager, front_desk, casino_floor, restaurant)
+- Recent bookings and casino session feeds
+
+### Public Website
+- Luxury landing page with property highlights
+- Room browsing with pricing and amenities
+- Casino game listings
+- Event calendar
+- Restaurant menus and details
+- Loyalty program information
+- Services & amenities catalog
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js 18+ installed
-
-### Installation
-
 ```bash
-# Clone the repository
-git clone <repo-url>
-cd basic-cms
-
 # Install dependencies
 npm install
 
 # Start the server
 npm start
+
+# Development with auto-reload (Node 18+)
+npm run dev
 ```
 
-### Development
+## Access
 
-```bash
-npm run dev  # Starts with auto-reload (Node 18+)
-```
+| URL | Description |
+|-----|-------------|
+| http://localhost:3000 | Public website |
+| http://localhost:3000/admin | Admin panel |
 
-## Usage
+## Default Staff Accounts
 
-1. Visit `http://localhost:3000` - Public website
-2. Visit `http://localhost:3000/admin` - Admin panel
+| Username | Password | Role |
+|----------|----------|------|
+| admin | admin123 | Administrator |
+| manager | manager123 | Manager |
+| frontdesk | front123 | Front Desk |
+| casino_mgr | casino123 | Casino Floor |
+| chef | chef123 | Restaurant |
 
-### Default Admin Credentials
+## Tech Stack
 
-- **Username:** admin
-- **Password:** admin123
-
-> Change the default password after first login!
+- **Runtime:** Node.js 18+
+- **Framework:** Express.js
+- **Database:** SQLite (better-sqlite3)
+- **Templates:** EJS
+- **Auth:** bcryptjs + express-session
+- **File Upload:** Multer
+- **URL Slugs:** slugify
+- **Icons:** Font Awesome 6
 
 ## Project Structure
 
 ```
-├── app.js              # Main server entry point
-├── models/
-│   └── database.js     # SQLite database setup & schema
-├── middleware/
-│   └── auth.js         # Authentication middleware
+├── app.js                    # Main server entry
+├── models/database.js        # Schema + seed data
+├── middleware/auth.js        # Auth & role middleware
 ├── routes/
-│   ├── auth.js         # Login/Register/Logout routes
-│   ├── admin.js        # Admin panel routes (CRUD)
-│   └── public.js       # Public-facing routes
+│   ├── auth.js              # Login/logout
+│   ├── admin.js             # Dashboard
+│   ├── hotel.js             # Rooms, guests, bookings
+│   ├── casino.js            # Tables, slots, players
+│   ├── loyalty.js           # Points, promotions
+│   ├── events.js            # Events, tickets
+│   ├── restaurant.js        # Menus, reservations
+│   └── public.js            # Public pages
 ├── views/
-│   ├── admin/          # Admin panel templates
-│   ├── public/         # Public page templates
-│   └── partials/       # Shared template partials
-├── public/
-│   ├── css/style.css   # Styles
-│   ├── js/             # Client-side scripts
-│   └── uploads/        # Uploaded images
-└── package.json
+│   ├── admin/               # Admin panel views
+│   ├── public/              # Public website views
+│   └── partials/            # Shared components
+└── public/
+    ├── css/style.css        # Full luxury theme
+    ├── js/main.js           # Client scripts
+    └── uploads/             # Image uploads
 ```
-
-## Tech Stack
-
-- **Backend:** Node.js + Express
-- **Database:** SQLite (via better-sqlite3)
-- **Templates:** EJS
-- **Auth:** bcryptjs + express-session
-- **File Upload:** Multer
-
-## License
-
-ISC

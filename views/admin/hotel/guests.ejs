@@ -1,0 +1,45 @@
+<%- include('../../partials/header') %>
+<%- include('../../partials/admin-nav') %>
+<div class="admin-container">
+  <div class="page-title">
+    <h1><i class="fas fa-users"></i> Guest Management</h1>
+    <div class="title-actions"><a href="/admin/hotel/guests/new" class="btn btn-gold"><i class="fas fa-plus"></i> New Guest</a></div>
+  </div>
+  <% if (locals.success) { %><div class="alert alert-success"><%= success %></div><% } %>
+  <% if (locals.error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+  <div class="filters-bar">
+    <form method="GET" class="filter-form">
+      <input type="text" name="search" placeholder="Search name or email..." value="<%= filters.search || '' %>">
+      <select name="vip"><option value="">All VIP Levels</option>
+        <option value="standard" <%= filters.vip==='standard'?'selected':'' %>>Standard</option>
+        <option value="silver" <%= filters.vip==='silver'?'selected':'' %>>Silver</option>
+        <option value="gold" <%= filters.vip==='gold'?'selected':'' %>>Gold</option>
+        <option value="platinum" <%= filters.vip==='platinum'?'selected':'' %>>Platinum</option>
+        <option value="diamond" <%= filters.vip==='diamond'?'selected':'' %>>Diamond</option>
+      </select>
+      <button type="submit" class="btn btn-gold btn-sm">Search</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <table class="table">
+      <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>VIP Level</th><th>Points</th><th>Total Spent</th><th>Actions</th></tr></thead>
+      <tbody>
+      <% guests.forEach(g => { %>
+        <tr>
+          <td><strong><%= g.first_name %> <%= g.last_name %></strong></td>
+          <td><%= g.email || '-' %></td>
+          <td><%= g.phone || '-' %></td>
+          <td><span class="badge badge-vip-<%= g.vip_level %>"><%= g.vip_level %></span></td>
+          <td><%= g.loyalty_points.toLocaleString() %></td>
+          <td>$<%= g.total_spent.toLocaleString() %></td>
+          <td><a href="/admin/hotel/guests/<%= g.id %>" class="btn btn-sm btn-outline">View</a></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+    <% if (guests.length === 0) { %><p class="empty-state">No guests found</p><% } %>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

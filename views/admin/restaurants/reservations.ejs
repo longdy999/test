@@ -1,0 +1,56 @@
+<%- include('../../partials/header') %>
+<%- include('../../partials/admin-nav') %>
+<div class="admin-container">
+  <div class="page-title"><h1><i class="fas fa-concierge-bell"></i> Restaurant Reservations</h1></div>
+  <% if (locals.success) { %><div class="alert alert-success"><%= success %></div><% } %>
+
+  <div class="filters-bar">
+    <form method="GET" class="filter-form">
+      <input type="date" name="date" value="<%= filters.date || '' %>">
+      <select name="status"><option value="">All Status</option>
+        <% ['pending','confirmed','seated','completed','cancelled','no_show'].forEach(s => { %><option value="<%= s %>" <%= filters.status===s?'selected':'' %>><%= s %></option><% }) %>
+      </select>
+      <select name="restaurant_id"><option value="">All Restaurants</option>
+        <% restaurants.forEach(r => { %><option value="<%= r.id %>" <%= filters.restaurant_id==r.id?'selected':'' %>><%= r.name %></option><% }) %>
+      </select>
+      <button type="submit" class="btn btn-gold btn-sm">Filter</button>
+      <a href="/admin/restaurants/reservations" class="btn btn-sm btn-outline">Reset</a>
+    </form>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="card">
+      <div class="card-header"><h2>Reservations</h2></div>
+      <table class="table"><thead><tr><th>Date</th><th>Time</th><th>Restaurant</th><th>Guest</th><th>Party</th><th>Status</th><th>Action</th></tr></thead><tbody>
+      <% reservations.forEach(r => { %>
+        <tr><td><%= r.reservation_date %></td><td><%= r.reservation_time %></td><td><%= r.restaurant_name %></td>
+        <td><%= r.g_first ? r.g_first + ' ' + r.g_last : r.guest_name %></td><td><%= r.party_size %></td>
+        <td><span class="badge badge-<%= r.status %>"><%= r.status %></span></td>
+        <td><form method="POST" action="/admin/restaurants/reservations/<%= r.id %>/status" class="inline-form">
+          <select name="status" class="input-sm"><% ['pending','confirmed','seated','completed','cancelled','no_show'].forEach(s => { %><option value="<%= s %>" <%= r.status===s?'selected':'' %>><%= s %></option><% }) %></select>
+          <button class="btn btn-sm btn-gold">Update</button>
+        </form></td></tr>
+      <% }) %>
+      </tbody></table>
+      <% if (reservations.length === 0) { %><p class="empty-state">No reservations found</p><% } %>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>New Reservation</h2></div>
+      <form method="POST" action="/admin/restaurants/reservations/new">
+        <div class="form-grid-2">
+          <div class="form-group"><label>Restaurant *</label><select name="restaurant_id" required><% restaurants.forEach(r => { %><option value="<%= r.id %>"><%= r.name %></option><% }) %></select></div>
+          <div class="form-group"><label>Guest Name *</label><input type="text" name="guest_name" required></div>
+          <div class="form-group"><label>Guest Phone</label><input type="text" name="guest_phone"></div>
+          <div class="form-group"><label>Guest ID (optional)</label><input type="number" name="guest_id" placeholder="Loyalty member ID"></div>
+          <div class="form-group"><label>Party Size *</label><input type="number" name="party_size" required value="2" min="1"></div>
+          <div class="form-group"><label>Date *</label><input type="date" name="reservation_date" required></div>
+          <div class="form-group"><label>Time *</label><input type="time" name="reservation_time" required></div>
+        </div>
+        <div class="form-group"><label>Special Requests</label><textarea name="special_requests" rows="2"></textarea></div>
+        <button type="submit" class="btn btn-gold">Create Reservation</button>
+      </form>
+    </div>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

@@ -2,57 +2,48 @@ const express = require('express');
 const router = express.Router();
 const db = require('../models/database');
 
-// Home page - list published posts
 router.get('/', (req, res) => {
-  const posts = db.prepare(`
-    SELECT posts.*, users.username as author, categories.name as category_name 
-    FROM posts 
-    LEFT JOIN users ON posts.author_id = users.id 
-    LEFT JOIN categories ON posts.category_id = categories.id
-    WHERE posts.status = 'published'
-    ORDER BY posts.created_at DESC
-    LIMIT 10
-  `).all();
-
-  const categories = db.prepare('SELECT * FROM categories ORDER BY name').all();
-
-  res.render('public/home', { title: 'Home', posts, categories });
+  const featuredEvents = db.prepare(`SELECT e.*, v.name as venue_name FROM events e LEFT JOIN venues v ON e.venue_id = v.id WHERE e.status='upcoming' AND e.is_featured=1 ORDER BY e.event_date LIMIT 3`).all();
+  const roomTypes = db.prepare('SELECT * FROM room_types ORDER BY base_price').all();
+  const restaurants = db.prepare('SELECT * FROM restaurants WHERE is_active = 1 ORDER BY name').all();
+  res.render('public/home', { title: 'Grand Royal Casino & Hotel', featuredEvents, roomTypes, restaurants });
 });
 
-// Single post page
-router.get('/post/:slug', (req, res) => {
-  const post = db.prepare(`
-    SELECT posts.*, users.username as author, categories.name as category_name 
-    FROM posts 
-    LEFT JOIN users ON posts.author_id = users.id 
-    LEFT JOIN categories ON posts.category_id = categories.id
-    WHERE posts.slug = ? AND posts.status = 'published'
-  `).get(req.params.slug);
-
-  if (!post) {
-    return res.status(404).render('public/404', { title: 'Not Found' });
-  }
-
-  res.render('public/post', { title: post.title, post });
+router.get('/rooms', (req, res) => {
+  const roomTypes = db.prepare('SELECT * FROM room_types ORDER BY base_price').all();
+  res.render('public/rooms', { title: 'Rooms & Suites', roomTypes });
 });
 
-// Category page
-router.get('/category/:slug', (req, res) => {
-  const category = db.prepare('SELECT * FROM categories WHERE slug = ?').get(req.params.slug);
-  
-  if (!category) {
-    return res.status(404).render('public/404', { title: 'Not Found' });
-  }
+router.get('/casino', (req, res) => {
+  const games = db.prepare("SELECT * FROM casino_games WHERE status='active' ORDER BY type, name").all();
+  res.render('public/casino', { title: 'Casino', games });
+});
 
-  const posts = db.prepare(`
-    SELECT posts.*, users.username as author 
-    FROM posts 
-    LEFT JOIN users ON posts.author_id = users.id 
-    WHERE posts.category_id = ? AND posts.status = 'published'
-    ORDER BY posts.created_at DESC
-  `).all(category.id);
+router.get('/events', (req, res) => {
+  const events = db.prepare(`SELECT e.*, v.name as venue_name FROM events e LEFT JOIN venues v ON e.venue_id = v.id WHERE e.status IN ('upcoming','ongoing') ORDER BY e.event_date`).all();
+  res.render('public/events', { title: 'Events & Entertainment', events });
+});
 
-  res.render('public/category', { title: category.name, category, posts });
+router.get('/dining', (req, res) => {
+  const restaurants = db.prepare('SELECT * FROM restaurants WHERE is_active = 1 ORDER BY name').all();
+  res.render('public/dining', { title: 'Dining', restaurants });
+});
+
+router.get('/dining/:slug', (req, res) => {
+  const restaurant = db.prepare('SELECT * FROM restaurants WHERE slug = ? AND is_active = 1').get(req.params.slug);
+  if (!restaurant) return res.status(404).render('public/404', { title: 'Not Found' });
+  const menu = db.prepare('SELECT * FROM menu_items WHERE restaurant_id = ? AND is_available = 1 ORDER BY category, name').all(restaurant.id);
+  res.render('public/restaurant-detail', { title: restaurant.name, restaurant, menu });
+});
+
+router.get('/loyalty', (req, res) => {
+  const tiers = db.prepare('SELECT * FROM loyalty_tiers ORDER BY min_points').all();
+  res.render('public/loyalty', { title: 'Rewards Program', tiers });
+});
+
+router.get('/services', (req, res) => {
+  const services = db.prepare('SELECT * FROM services WHERE is_active = 1 ORDER BY category, name').all();
+  res.render('public/services', { title: 'Services & Amenities', services });
 });
 
 module.exports = router;

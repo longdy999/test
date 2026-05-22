@@ -1,0 +1,60 @@
+<%- include('../../partials/header') %>
+<%- include('../../partials/admin-nav') %>
+<div class="admin-container">
+  <div class="page-title"><h1><i class="fas fa-gem"></i> Loyalty Program</h1></div>
+  <% if (locals.success) { %><div class="alert alert-success"><%= success %></div><% } %>
+  <% if (locals.error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+  <div class="tier-cards">
+    <% tiers.forEach(t => { %>
+    <div class="tier-card" style="border-top: 4px solid <%= t.color %>">
+      <h3 style="color: <%= t.color %>"><i class="fas fa-gem"></i> <%= t.name %></h3>
+      <p class="tier-points"><%= t.min_points.toLocaleString() %>+ pts</p>
+      <p class="tier-multiplier"><%= t.multiplier %>x multiplier</p>
+      <p class="tier-members"><strong><%= t.member_count %></strong> members</p>
+      <p class="tier-benefits"><%= t.benefits %></p>
+    </div>
+    <% }) %>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="card">
+      <div class="card-header"><h2><i class="fas fa-history"></i> Recent Transactions</h2></div>
+      <table class="table"><thead><tr><th>Date</th><th>Guest</th><th>Type</th><th>Points</th><th>Source</th><th>Description</th></tr></thead><tbody>
+      <% recentTransactions.forEach(t => { %>
+        <tr><td><%= new Date(t.created_at).toLocaleDateString() %></td><td><%= t.first_name %> <%= t.last_name %></td><td><span class="badge badge-<%= t.type %>"><%= t.type %></span></td><td class="<%= t.type==='redeem'?'text-red':'text-green' %>"><%= t.type==='redeem'?'-':'+' %><%= t.points.toLocaleString() %></td><td><%= t.source %></td><td><%= t.description || '-' %></td></tr>
+      <% }) %>
+      </tbody></table>
+      <% if (recentTransactions.length === 0) { %><p class="empty-state">No transactions yet</p><% } %>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2><i class="fas fa-tag"></i> Promotions</h2></div>
+      <table class="table"><thead><tr><th>Title</th><th>Type</th><th>Code</th><th>Dates</th><th>Uses</th><th>Status</th><th>Action</th></tr></thead><tbody>
+      <% promotions.forEach(p => { %>
+        <tr><td><strong><%= p.title %></strong></td><td><%= p.type %></td><td><code><%= p.code || '-' %></code></td><td><%= p.start_date %> - <%= p.end_date %></td><td><%= p.used_count %>/<%= p.max_uses||'∞' %></td><td><span class="badge badge-<%= p.is_active?'active':'inactive' %>"><%= p.is_active?'Active':'Inactive' %></span></td>
+        <td><form method="POST" action="/admin/loyalty/promotions/<%= p.id %>/toggle" style="display:inline"><button class="btn btn-sm btn-outline"><%= p.is_active?'Deactivate':'Activate' %></button></form></td></tr>
+      <% }) %>
+      </tbody></table>
+      <% if (promotions.length === 0) { %><p class="empty-state">No promotions</p><% } %>
+
+      <hr style="margin:20px 0">
+      <h3>Create New Promotion</h3>
+      <form method="POST" action="/admin/loyalty/promotions/new">
+        <div class="form-grid-2">
+          <div class="form-group"><label>Title *</label><input type="text" name="title" required></div>
+          <div class="form-group"><label>Type</label><select name="type"><option value="discount">Discount</option><option value="comp">Complimentary</option><option value="bonus_points">Bonus Points</option><option value="free_play">Free Play</option><option value="package">Package</option></select></div>
+          <div class="form-group"><label>Value</label><input type="number" name="value" step="0.01"></div>
+          <div class="form-group"><label>Code</label><input type="text" name="code" placeholder="PROMO2026"></div>
+          <div class="form-group"><label>Start Date *</label><input type="date" name="start_date" required></div>
+          <div class="form-group"><label>End Date *</label><input type="date" name="end_date" required></div>
+          <div class="form-group"><label>Min Tier</label><select name="min_tier"><option value="standard">Standard</option><option value="silver">Silver</option><option value="gold">Gold</option><option value="platinum">Platinum</option><option value="diamond">Diamond</option></select></div>
+          <div class="form-group"><label>Max Uses</label><input type="number" name="max_uses" placeholder="Unlimited"></div>
+        </div>
+        <div class="form-group"><label>Description</label><textarea name="description" rows="2"></textarea></div>
+        <button type="submit" class="btn btn-gold">Create Promotion</button>
+      </form>
+    </div>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

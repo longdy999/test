@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<nav class="public-nav">
+  <div class="nav-brand"><i class="fas fa-crown"></i> <a href="/">Grand Royal</a></div>
+  <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/rooms">Rooms</a></li><li><a href="/casino">Casino</a></li><li><a href="/dining">Dining</a></li><li><a href="/events">Events</a></li><li><a href="/services" class="active">Services</a></li><li><a href="/loyalty">Rewards</a></li></ul>
+</nav>
+<section class="page-hero"><div class="container"><h1>Services & Amenities</h1><p>Indulge in our comprehensive range of luxury services</p></div></section>
+<section class="section">
+  <div class="container">
+    <% const svcCategories = {spa:'Spa & Wellness',pool:'Pool & Recreation',gym:'Fitness',valet:'Valet',concierge:'Concierge',laundry:'Laundry',transport:'Transportation',other:'Other'}; %>
+    <% Object.entries(svcCategories).forEach(([cat, label]) => { const items = services.filter(s=>s.category===cat); if(items.length) { %>
+      <h2 class="section-title"><%= label %></h2>
+      <div class="services-grid">
+        <% items.forEach(s => { %>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-<%= cat==='spa'?'spa':cat==='pool'?'swimming-pool':cat==='gym'?'dumbbell':cat==='valet'?'car':cat==='concierge'?'bell-concierge':cat==='laundry'?'shirt':cat==='transport'?'car-side':'concierge-bell' %>"></i></div>
+          <h3><%= s.name %></h3>
+          <p><%= s.description %></p>
+          <div class="service-meta">
+            <span class="service-price">$<%= s.price %></span>
+            <% if (s.duration_minutes) { %><span class="service-duration"><%= s.duration_minutes %> min</span><% } %>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    <% } }) %>
+  </div>
+</section>
+<%- include('../partials/footer') %>

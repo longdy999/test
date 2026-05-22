@@ -1,0 +1,43 @@
+<%- include('../../partials/header') %>
+<%- include('../../partials/admin-nav') %>
+<div class="admin-container">
+  <div class="page-title"><h1><i class="fas fa-table"></i> Table Games Management</h1></div>
+  <% if (locals.success) { %><div class="alert alert-success"><%= success %></div><% } %>
+  <% if (locals.error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+  <div class="dashboard-grid">
+    <div class="card">
+      <div class="card-header"><h2>Active Tables</h2></div>
+      <table class="table"><thead><tr><th>Table</th><th>Game</th><th>Dealer</th><th>Min/Max</th><th>Seats</th><th>Section</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+      <% tables.forEach(t => { %>
+        <tr>
+          <td><strong><%= t.table_number %></strong></td><td><%= t.game_name %></td><td><%= t.dealer_name || '-' %></td>
+          <td>$<%= t.min_bet %> / $<%= t.max_bet.toLocaleString() %></td><td><%= t.seats %></td><td><%= t.floor_section %></td>
+          <td><span class="badge badge-<%= t.status %>"><%= t.status %></span></td>
+          <td><form method="POST" action="/admin/casino/tables/<%= t.id %>/status" class="inline-form">
+            <input type="text" name="dealer_name" value="<%= t.dealer_name || '' %>" placeholder="Dealer" class="input-sm">
+            <select name="status" class="input-sm"><option value="open" <%= t.status==='open'?'selected':'' %>>Open</option><option value="closed" <%= t.status==='closed'?'selected':'' %>>Closed</option><option value="reserved" <%= t.status==='reserved'?'selected':'' %>>Reserved</option><option value="full" <%= t.status==='full'?'selected':'' %>>Full</option></select>
+            <button class="btn btn-sm btn-gold">Save</button>
+          </form></td>
+        </tr>
+      <% }) %>
+      </tbody></table>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Add New Table</h2></div>
+      <form method="POST" action="/admin/casino/tables/new">
+        <div class="form-grid-2">
+          <div class="form-group"><label>Table Number</label><input type="text" name="table_number" required placeholder="e.g. BJ-04"></div>
+          <div class="form-group"><label>Game</label><select name="game_id" required><% games.forEach(g => { %><option value="<%= g.id %>"><%= g.name %></option><% }) %></select></div>
+          <div class="form-group"><label>Min Bet ($)</label><input type="number" name="min_bet" required value="25"></div>
+          <div class="form-group"><label>Max Bet ($)</label><input type="number" name="max_bet" required value="5000"></div>
+          <div class="form-group"><label>Seats</label><input type="number" name="seats" value="7"></div>
+          <div class="form-group"><label>Floor Section</label><input type="text" name="floor_section" value="Main Floor"></div>
+        </div>
+        <button type="submit" class="btn btn-gold">Add Table</button>
+      </form>
+    </div>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

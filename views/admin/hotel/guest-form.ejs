@@ -1,0 +1,27 @@
+<%- include('../../partials/header') %>
+<%- include('../../partials/admin-nav') %>
+<div class="admin-container">
+  <div class="page-title"><h1><i class="fas fa-user-plus"></i> <%= title %></h1></div>
+  <% if (locals.error) { %><div class="alert alert-error"><%= error %></div><% } %>
+  <div class="card">
+    <form method="POST" action="/admin/hotel/guests/new">
+      <div class="form-grid-2">
+        <div class="form-group"><label>First Name *</label><input type="text" name="first_name" required value="<%= guest ? guest.first_name : '' %>"></div>
+        <div class="form-group"><label>Last Name *</label><input type="text" name="last_name" required value="<%= guest ? guest.last_name : '' %>"></div>
+        <div class="form-group"><label>Email</label><input type="email" name="email" value="<%= guest ? guest.email||'' : '' %>"></div>
+        <div class="form-group"><label>Phone</label><input type="text" name="phone" value="<%= guest ? guest.phone||'' : '' %>"></div>
+        <div class="form-group"><label>ID Type</label><select name="id_type"><option value="">-</option><option value="passport">Passport</option><option value="driver_license">Driver's License</option><option value="national_id">National ID</option></select></div>
+        <div class="form-group"><label>ID Number</label><input type="text" name="id_number" value="<%= guest ? guest.id_number||'' : '' %>"></div>
+        <div class="form-group"><label>Date of Birth</label><input type="date" name="date_of_birth" value="<%= guest ? guest.date_of_birth||'' : '' %>"></div>
+        <div class="form-group"><label>Country</label><input type="text" name="country" value="<%= guest ? guest.country||'US' : 'US' %>"></div>
+        <div class="form-group"><label>City</label><input type="text" name="city" value="<%= guest ? guest.city||'' : '' %>"></div>
+        <div class="form-group"><label>Address</label><input type="text" name="address" value="<%= guest ? guest.address||'' : '' %>"></div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-gold">Register Guest</button>
+        <a href="/admin/hotel/guests" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

@@ -1,60 +1,92 @@
 <%- include('../partials/header') %>
 <%- include('../partials/admin-nav') %>
 <div class="admin-container">
-  <h1>Dashboard</h1>
-  
-  <% if (locals.success) { %>
-    <div class="alert alert-success"><%= success %></div>
-  <% } %>
+  <div class="page-title">
+    <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+    <p>Welcome back, <%= user.first_name %>. Here's your property overview.</p>
+  </div>
+
+  <% if (locals.success) { %><div class="alert alert-success"><%= success %></div><% } %>
 
   <div class="stats-grid">
-    <div class="stat-card">
-      <h3><%= postCount %></h3>
-      <p>Total Posts</p>
+    <div class="stat-card stat-hotel">
+      <div class="stat-icon"><i class="fas fa-bed"></i></div>
+      <div class="stat-info"><h3><%= stats.occupiedRooms %>/<%= stats.totalRooms %></h3><p>Rooms Occupied</p></div>
     </div>
-    <div class="stat-card">
-      <h3><%= publishedCount %></h3>
-      <p>Published</p>
+    <div class="stat-card stat-booking">
+      <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+      <div class="stat-info"><h3><%= stats.activeBookings %></h3><p>Active Bookings</p></div>
     </div>
-    <div class="stat-card">
-      <h3><%= draftCount %></h3>
-      <p>Drafts</p>
+    <div class="stat-card stat-casino">
+      <div class="stat-icon"><i class="fas fa-dice"></i></div>
+      <div class="stat-info"><h3><%= stats.casinoTables %></h3><p>Open Tables</p></div>
     </div>
-    <div class="stat-card">
-      <h3><%= categoryCount %></h3>
-      <p>Categories</p>
+    <div class="stat-card stat-slots">
+      <div class="stat-icon"><i class="fas fa-slot-machine"></i></div>
+      <div class="stat-info"><h3><%= stats.activeSlots %></h3><p>Active Slots</p></div>
+    </div>
+    <div class="stat-card stat-revenue">
+      <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+      <div class="stat-info"><h3>$<%= stats.todayRevenue.toLocaleString() %></h3><p>Today's Revenue</p></div>
+    </div>
+    <div class="stat-card stat-events">
+      <div class="stat-icon"><i class="fas fa-calendar-star"></i></div>
+      <div class="stat-info"><h3><%= stats.upcomingEvents %></h3><p>Upcoming Events</p></div>
+    </div>
+    <div class="stat-card stat-loyalty">
+      <div class="stat-icon"><i class="fas fa-gem"></i></div>
+      <div class="stat-info"><h3><%= stats.loyaltyMembers %></h3><p>Loyalty Members</p></div>
+    </div>
+    <div class="stat-card stat-dining">
+      <div class="stat-icon"><i class="fas fa-utensils"></i></div>
+      <div class="stat-info"><h3><%= stats.pendingReservations %></h3><p>Dining Reservations</p></div>
     </div>
   </div>
 
-  <div class="section">
-    <div class="section-header">
-      <h2>Recent Posts</h2>
-      <a href="/admin/posts/create" class="btn btn-primary">+ New Post</a>
-    </div>
-    <% if (recentPosts.length === 0) { %>
-      <p class="empty-state">No posts yet. <a href="/admin/posts/create">Create your first post!</a></p>
-    <% } else { %>
-      <table class="table">
-        <thead>
-          <tr>
-            <th>Title</th>
-            <th>Category</th>
-            <th>Status</th>
-            <th>Date</th>
-          </tr>
-        </thead>
-        <tbody>
-          <% recentPosts.forEach(post => { %>
+  <div class="dashboard-grid">
+    <div class="card">
+      <div class="card-header"><h2><i class="fas fa-book-open"></i> Recent Bookings</h2><a href="/admin/hotel/bookings" class="btn btn-sm btn-outline">View All</a></div>
+      <% if (recentBookings.length === 0) { %>
+        <p class="empty-state">No recent bookings</p>
+      <% } else { %>
+        <table class="table">
+          <thead><tr><th>Ref</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Status</th></tr></thead>
+          <tbody>
+          <% recentBookings.forEach(b => { %>
             <tr>
-              <td><a href="/admin/posts/edit/<%= post.id %>"><%= post.title %></a></td>
-              <td><%= post.category_name || 'Uncategorized' %></td>
-              <td><span class="badge badge-<%= post.status %>"><%= post.status %></span></td>
-              <td><%= new Date(post.created_at).toLocaleDateString() %></td>
+              <td><strong><%= b.booking_ref %></strong></td>
+              <td><%= b.first_name %> <%= b.last_name %></td>
+              <td><%= b.room_number %> (<%= b.room_type %>)</td>
+              <td><%= b.check_in %></td>
+              <td><span class="badge badge-<%= b.status %>"><%= b.status %></span></td>
             </tr>
           <% }) %>
-        </tbody>
-      </table>
-    <% } %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2><i class="fas fa-dice"></i> Recent Casino Sessions</h2><a href="/admin/casino/players" class="btn btn-sm btn-outline">View All</a></div>
+      <% if (recentSessions.length === 0) { %>
+        <p class="empty-state">No recent sessions</p>
+      <% } else { %>
+        <table class="table">
+          <thead><tr><th>Player</th><th>Game</th><th>Buy-in</th><th>Cash-out</th><th>P/L</th></tr></thead>
+          <tbody>
+          <% recentSessions.forEach(s => { %>
+            <tr>
+              <td><%= s.first_name %> <%= s.last_name %></td>
+              <td><%= s.game_name || s.game_type %></td>
+              <td>$<%= (s.buy_in||0).toLocaleString() %></td>
+              <td>$<%= (s.cash_out||0).toLocaleString() %></td>
+              <td class="<%= (s.buy_in - s.cash_out) > 0 ? 'text-green' : 'text-red' %>">$<%= Math.abs(s.buy_in - s.cash_out).toLocaleString() %></td>
+            </tr>
+          <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
   </div>
 </div>
 <%- include('../partials/footer') %>

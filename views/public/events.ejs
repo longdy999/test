@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+<nav class="public-nav">
+  <div class="nav-brand"><i class="fas fa-crown"></i> <a href="/">Grand Royal</a></div>
+  <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/rooms">Rooms</a></li><li><a href="/casino">Casino</a></li><li><a href="/dining">Dining</a></li><li><a href="/events" class="active">Events</a></li><li><a href="/services">Services</a></li><li><a href="/loyalty">Rewards</a></li></ul>
+</nav>
+<section class="page-hero"><div class="container"><h1>Events & Entertainment</h1><p>World-class performances, tournaments, and unforgettable experiences</p></div></section>
+<section class="section">
+  <div class="container">
+    <% if (events.length === 0) { %><p class="empty-state">No upcoming events at this time. Check back soon!</p><% } %>
+    <div class="events-list">
+      <% events.forEach(e => { %>
+      <div class="event-list-card">
+        <div class="event-date-block">
+          <span class="month"><%= new Date(e.event_date).toLocaleDateString('en',{month:'short'}).toUpperCase() %></span>
+          <span class="day"><%= new Date(e.event_date).getDate() %></span>
+          <span class="year"><%= new Date(e.event_date).getFullYear() %></span>
+        </div>
+        <div class="event-list-info">
+          <span class="event-type-badge"><%= e.type %></span>
+          <h3><%= e.title %></h3>
+          <p><%= e.description || '' %></p>
+          <div class="event-meta">
+            <span><i class="fas fa-clock"></i> <%= e.start_time %><% if(e.end_time){%> - <%= e.end_time %><% } %></span>
+            <span><i class="fas fa-map-marker-alt"></i> <%= e.venue_name || 'TBD' %></span>
+            <% if(e.performer) { %><span><i class="fas fa-microphone"></i> <%= e.performer %></span><% } %>
+          </div>
+        </div>
+        <div class="event-list-price">
+          <span class="price">$<%= e.ticket_price %></span>
+          <% if (e.vip_price) { %><span class="vip-price">VIP: $<%= e.vip_price %></span><% } %>
+          <span class="tickets-left"><%= e.capacity ? (e.capacity - e.tickets_sold) + ' spots left' : 'Available' %></span>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

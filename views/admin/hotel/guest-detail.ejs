@@ -1,0 +1,49 @@
+<%- include('../../partials/header') %>
+<%- include('../../partials/admin-nav') %>
+<div class="admin-container">
+  <div class="page-title">
+    <h1><i class="fas fa-user"></i> <%= guest.first_name %> <%= guest.last_name %></h1>
+    <span class="badge badge-vip-<%= guest.vip_level %> badge-lg"><i class="fas fa-gem"></i> <%= guest.vip_level.toUpperCase() %></span>
+  </div>
+  <% if (locals.success) { %><div class="alert alert-success"><%= success %></div><% } %>
+
+  <div class="guest-overview">
+    <div class="card">
+      <h3>Guest Information</h3>
+      <div class="info-grid">
+        <div><label>Email:</label><span><%= guest.email || 'N/A' %></span></div>
+        <div><label>Phone:</label><span><%= guest.phone || 'N/A' %></span></div>
+        <div><label>Country:</label><span><%= guest.country || 'N/A' %></span></div>
+        <div><label>ID:</label><span><%= guest.id_type ? guest.id_type + ': ' + guest.id_number : 'N/A' %></span></div>
+        <div><label>Loyalty Points:</label><span class="text-gold"><strong><%= guest.loyalty_points.toLocaleString() %></strong></span></div>
+        <div><label>Total Spent:</label><span><strong>$<%= guest.total_spent.toLocaleString() %></strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="card">
+      <div class="card-header"><h2>Booking History</h2></div>
+      <% if (bookings.length === 0) { %><p class="empty-state">No bookings</p><% } else { %>
+      <table class="table"><thead><tr><th>Ref</th><th>Room</th><th>Dates</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+      <% bookings.forEach(b => { %><tr><td><%= b.booking_ref %></td><td><%= b.room_number %> (<%= b.room_type %>)</td><td><%= b.check_in %> - <%= b.check_out %></td><td>$<%= b.total_amount.toLocaleString() %></td><td><span class="badge badge-<%= b.status %>"><%= b.status %></span></td></tr><% }) %>
+      </tbody></table><% } %>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>Casino Activity</h2></div>
+      <% if (sessions.length === 0) { %><p class="empty-state">No casino activity</p><% } else { %>
+      <table class="table"><thead><tr><th>Game</th><th>Buy-in</th><th>Cash-out</th><th>Date</th></tr></thead><tbody>
+      <% sessions.forEach(s => { %><tr><td><%= s.game_name || s.game_type %></td><td>$<%= s.buy_in.toLocaleString() %></td><td>$<%= s.cash_out.toLocaleString() %></td><td><%= new Date(s.session_date).toLocaleDateString() %></td></tr><% }) %>
+      </tbody></table><% } %>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h2>Loyalty Points History</h2></div>
+    <% if (loyaltyHistory.length === 0) { %><p class="empty-state">No loyalty transactions</p><% } else { %>
+    <table class="table"><thead><tr><th>Date</th><th>Type</th><th>Points</th><th>Source</th><th>Description</th></tr></thead><tbody>
+    <% loyaltyHistory.forEach(t => { %><tr><td><%= new Date(t.created_at).toLocaleDateString() %></td><td><span class="badge badge-<%= t.type %>"><%= t.type %></span></td><td class="<%= t.type==='redeem'?'text-red':'text-green' %>"><%= t.type==='redeem'?'-':'+' %><%= t.points %></td><td><%= t.source %></td><td><%= t.description || '-' %></td></tr><% }) %>
+    </tbody></table><% } %>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

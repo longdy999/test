@@ -1,0 +1,32 @@
+<%- include('../../partials/header') %>
+<%- include('../../partials/admin-nav') %>
+<div class="admin-container">
+  <div class="page-title"><h1><i class="fas fa-utensils"></i> Restaurants & Dining</h1></div>
+  <% if (locals.success) { %><div class="alert alert-success"><%= success %></div><% } %>
+
+  <div class="restaurant-grid">
+    <% restaurants.forEach(r => { %>
+    <div class="restaurant-card">
+      <div class="restaurant-header"><h3><%= r.name %></h3><span class="price-range"><%= r.price_range %></span></div>
+      <p class="restaurant-cuisine"><i class="fas fa-globe"></i> <%= r.cuisine %></p>
+      <p><i class="fas fa-clock"></i> <%= r.opening_time %> - <%= r.closing_time %></p>
+      <p><i class="fas fa-chair"></i> Capacity: <%= r.capacity %> | <i class="fas fa-tshirt"></i> <%= r.dress_code %></p>
+      <div class="restaurant-actions">
+        <a href="/admin/restaurants/<%= r.id %>/menu" class="btn btn-sm btn-gold">Menu</a>
+        <a href="/admin/restaurants/reservations?restaurant_id=<%= r.id %>" class="btn btn-sm btn-outline">Reservations</a>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+
+  <div class="card" style="margin-top:30px">
+    <div class="card-header"><h2><i class="fas fa-calendar-day"></i> Today's Reservations</h2><a href="/admin/restaurants/reservations" class="btn btn-sm btn-outline">View All</a></div>
+    <table class="table"><thead><tr><th>Time</th><th>Restaurant</th><th>Guest</th><th>Party</th><th>Status</th></tr></thead><tbody>
+    <% todayReservations.forEach(r => { %>
+      <tr><td><strong><%= r.reservation_time %></strong></td><td><%= r.restaurant_name %></td><td><%= r.first_name ? r.first_name + ' ' + r.last_name : r.guest_name %></td><td><%= r.party_size %> pax</td><td><span class="badge badge-<%= r.status %>"><%= r.status %></span></td></tr>
+    <% }) %>
+    </tbody></table>
+    <% if (todayReservations.length === 0) { %><p class="empty-state">No reservations today</p><% } %>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

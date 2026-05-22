@@ -1,0 +1,31 @@
+<%- include('../../partials/header') %>
+<%- include('../../partials/admin-nav') %>
+<div class="admin-container">
+  <div class="page-title">
+    <h1><i class="fas fa-dice"></i> Casino Floor</h1>
+    <p>Live overview of casino operations</p>
+  </div>
+
+  <div class="stats-grid stats-4">
+    <div class="stat-card stat-casino"><div class="stat-icon"><i class="fas fa-table"></i></div><div class="stat-info"><h3><%= stats.openTables %></h3><p>Open Tables</p></div></div>
+    <div class="stat-card stat-slots"><div class="stat-icon"><i class="fas fa-coins"></i></div><div class="stat-info"><h3><%= stats.activeSlots %></h3><p>Active Slots</p></div></div>
+    <div class="stat-card stat-booking"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-info"><h3><%= stats.todaySessions %></h3><p>Today's Sessions</p></div></div>
+    <div class="stat-card stat-revenue"><div class="stat-icon"><i class="fas fa-dollar-sign"></i></div><div class="stat-info"><h3>$<%= stats.todayRevenue.toLocaleString() %></h3><p>Today's Casino Revenue</p></div></div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="card">
+      <div class="card-header"><h2><i class="fas fa-table"></i> Table Games</h2><a href="/admin/casino/tables" class="btn btn-sm btn-outline">Manage</a></div>
+      <table class="table"><thead><tr><th>Table</th><th>Game</th><th>Dealer</th><th>Limits</th><th>Status</th></tr></thead><tbody>
+      <% tables.forEach(t => { %><tr><td><strong><%= t.table_number %></strong></td><td><%= t.game_name %></td><td><%= t.dealer_name || '-' %></td><td>$<%= t.min_bet %> - $<%= t.max_bet.toLocaleString() %></td><td><span class="badge badge-<%= t.status %>"><%= t.status %></span></td></tr><% }) %>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2><i class="fas fa-coins"></i> Slot Machines (Sample)</h2><a href="/admin/casino/slots" class="btn btn-sm btn-outline">Manage All</a></div>
+      <table class="table"><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Denom</th><th>Status</th></tr></thead><tbody>
+      <% slots.slice(0,10).forEach(s => { %><tr><td><%= s.machine_number %></td><td><%= s.name %></td><td><%= s.type %></td><td>$<%= s.denomination %></td><td><span class="badge badge-<%= s.status %>"><%= s.status %></span></td></tr><% }) %>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

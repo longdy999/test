@@ -1,32 +1,32 @@
-// Middleware to check if user is authenticated
+// Check if user is authenticated
 function isAuthenticated(req, res, next) {
-  if (req.session && req.session.user) {
-    return next();
-  }
+  if (req.session && req.session.user) return next();
   res.redirect('/admin/login');
 }
 
-// Middleware to check if user is admin
-function isAdmin(req, res, next) {
-  if (req.session && req.session.user && req.session.user.role === 'admin') {
-    return next();
-  }
-  res.status(403).render('admin/error', { 
-    title: 'Access Denied', 
-    message: 'You do not have permission to access this page.',
-    user: req.session.user 
-  });
+// Check for specific roles
+function hasRole(...roles) {
+  return (req, res, next) => {
+    if (!req.session || !req.session.user) return res.redirect('/admin/login');
+    if (roles.includes(req.session.user.role) || req.session.user.role === 'admin') return next();
+    res.status(403).render('admin/error', {
+      title: 'Access Denied',
+      message: 'You do not have permission to access this section.',
+      user: req.session.user
+    });
+  };
 }
 
-// Make user available in all views
+// Make user & flash messages available in templates
 function setLocals(req, res, next) {
-  res.locals.user = req.session.user || null;
-  res.locals.success = req.session.success || null;
-  res.locals.error = req.session.error || null;
-  // Clear flash messages
-  delete req.session.success;
-  delete req.session.error;
+  res.locals.user = req.session ? req.session.user || null : null;
+  res.locals.success = req.session ? req.session.success || null : null;
+  res.locals.error = req.session ? req.session.error || null : null;
+  if (req.session) {
+    delete req.session.success;
+    delete req.session.error;
+  }
   next();
 }
 
-module.exports = { isAuthenticated, isAdmin, setLocals };
+module.exports = { isAuthenticated, hasRole, setLocals };

@@ -1,25 +1,24 @@
 <%- include('../partials/header') %>
 <div class="auth-container">
   <div class="auth-card">
-    <h1>Login to MyCMS</h1>
-    <% if (error) { %>
-      <div class="alert alert-error"><%= error %></div>
-    <% } %>
-    <% if (locals.success) { %>
-      <div class="alert alert-success"><%= success %></div>
-    <% } %>
+    <div class="auth-logo">
+      <i class="fas fa-crown"></i>
+      <h1>Grand Royal</h1>
+      <p>Casino & Hotel Management</p>
+    </div>
+    <% if (error) { %><div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> <%= error %></div><% } %>
+    <% if (locals.success) { %><div class="alert alert-success"><i class="fas fa-check-circle"></i> <%= success %></div><% } %>
     <form method="POST" action="/admin/login">
       <div class="form-group">
-        <label for="username">Username or Email</label>
-        <input type="text" id="username" name="username" required autofocus>
+        <label><i class="fas fa-user"></i> Username</label>
+        <input type="text" name="username" required autofocus placeholder="Enter username or email">
       </div>
       <div class="form-group">
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" required>
+        <label><i class="fas fa-lock"></i> Password</label>
+        <input type="password" name="password" required placeholder="Enter password">
       </div>
-      <button type="submit" class="btn btn-primary btn-block">Login</button>
+      <button type="submit" class="btn btn-gold btn-block">Sign In</button>
     </form>
-    <p class="auth-link">Don't have an account? <a href="/admin/register">Register</a></p>
   </div>
 </div>
 <%- include('../partials/footer') %>
